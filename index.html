@@ -1339,8 +1339,9 @@
       <div aria-hidden="true"></div>
       <article class="article-body">
         <p>A low price only helps a business if it lasts. We think this one will, because it comes from the design of the model. Amazon built the model and the chips it runs on together, under one executive, Peter DeSantis, and shaped the model to fit the chips. That is why Ergo has 1.1 trillion parameters but uses only 55 billion at a time.<a class="note-ref" href="#note-design" aria-label="Sources for Ergo’s design and speed">[5]</a></p>
-        <p>Using so few parameters at a time means less computing for each token, so each chip produces more tokens an hour. Amazon pays for the chip, the building and the electricity by the hour, so more tokens an hour means a lower cost for each one.</p>
-        <p>The same design makes Ergo faster. By one tester’s measurements, the writing in the 200-step job takes about two hours on Opus and about 40 minutes on Ergo (Exhibit 3). A cloud usually gets cheaper by packing more customers onto each chip, which makes everyone slower.</p>
+        <p>Using so few parameters at a time means less computing for each token, so each chip produces more tokens an hour. The cost of running a chip is counted by the hour. Electricity is billed that way, and the chip and the building cost the same each hour whatever the chip produces. The more tokens a chip turns out in that hour, the less each token costs.</p>
+        <p>Because each token takes less computing, Ergo also writes faster. By one tester’s measurements, the writing in the 200-step job takes about two hours on Opus and about 40 minutes on Ergo (Exhibit 3).</p>
+        <p>That is unusual. A cloud usually makes a model cheaper by packing more customers onto each chip, which slows the model down for all of them. Ergo got cheaper without that trade.</p>
         <p>DeSantis said on stage that this is not an introductory price, and the design backs him up. <strong>Cheaper and faster together is real efficiency, not a discount.</strong></p>
       </article>
       <aside class="right-rail" aria-label="Why the price can last">
@@ -1421,7 +1422,7 @@
       <article class="article-body">
         <p>One company has already been through this. Datadog has an agent that investigates the alerts that fire when something breaks in a customer’s systems, and the agent runs on Datadog’s own model. A year ago one investigation cost $25. Now it costs $2.50 (Exhibit 5).<a class="note-ref" href="#note-datadog" aria-label="Source for Datadog">[6]</a></p>
         <p>At $25, customers saved the agent for serious alerts. At $2.50, Datadog wants it on every alert, as what the company calls an always-on first responder.</p>
-        <p><strong>The agent did not get smarter. It got cheap enough to use routinely.</strong> Datadog, however, built its own model to get there, and most companies will not.</p>
+        <p><strong>The agent did not get smarter. It got cheap enough to use routinely.</strong> What changed was the cost of running it, not the quality of its work. Datadog got that cost down by building a model of its own to run the agent, and most companies will not do that.</p>
       </article>
       <aside class="right-rail" aria-label="Datadog">
         <div class="primary-stat"><span class="value pair">$25<span>→ $2.50</span></span><p>The cost of one alert investigation by Datadog’s agent, a year ago and now.</p></div>
@@ -1932,7 +1933,7 @@
         txt(svg, x0, barY + barH + 26, narrow ? '55 billion used at a time' : '55 billion parameters used at a time', { 'font-weight': 700, 'font-size': 14.5, fill: C.navy });
         txt(svg, x1, barY + barH + 26, narrow ? '1.1 trillion in all' : '1.1 trillion parameters in all', { 'text-anchor': 'end', 'font-size': 13.5, fill: C.muted });
         read.innerHTML = cells([['55 billion', 'Parameters Ergo uses at a time'], ['1.1 trillion', 'Parameters Ergo has', true]]);
-        note.textContent = 'Amazon pays for the chip, the building and the electricity by the hour, so more tokens an hour means a lower cost for each one.';
+        note.textContent = 'The cost of running a chip is counted by the hour, so the more tokens a chip turns out in that hour, the less each token costs.';
       } else {
         const L = narrow ? 16 : 330, R = narrow ? 130 : 160, barH = 32, gap = narrow ? 64 : 48;
         const head = 30, row = head + (narrow ? 60 : 42);
@@ -1951,7 +1952,7 @@
           txt(svg, X(r.v) + 9, y + barH / 2 + 5, r.label, { 'font-weight': 700, 'font-size': 14.5, fill: r.ink, 'pointer-events': 'none', ...HALO });
         });
         read.innerHTML = cells([['About 40 minutes', 'The writing in the example job, on Ergo'], ['About two hours', 'The same writing, on Claude Opus 5.5', true]]);
-        note.textContent = 'A cloud usually gets cheaper by packing more customers onto each chip, which makes everyone slower. Cheaper and faster together is real efficiency, not a discount.';
+        note.textContent = 'A cloud usually makes a model cheaper by packing more customers onto each chip, which slows the model down for all of them. Ergo got cheaper and faster together, which is real efficiency, not a discount.';
       }
     };
     draw.box = box;
